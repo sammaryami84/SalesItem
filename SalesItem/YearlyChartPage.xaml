@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:chart="clr-namespace:Syncfusion.Maui.Charts;assembly=Syncfusion.Maui.Charts"
+    xmlns:local="clr-namespace:SalesItem"
+    x:Class="SalesItem.YearlyChartPage"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor= "{DynamicResource PageBackgroundColor}">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <local:AndBoolMultiConverter x:Key="AndBoolMultiConverter" />
+            <local:IncomeColorConverter x:Key="IncomeColorConverter" />
+
+            <DataTemplate x:Key="YearlyTooltipTemplate">
+                <Frame BackgroundColor="#444" Padding="6" CornerRadius="6">
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Item.Year}" FontSize="12" TextColor="White" />
+                        <Label Text="{Binding Item.IncomeROMTotal, StringFormat='اقامت: {0:N0} ریال'}"
+                               FontSize="12" TextColor="LightBlue" />
+                        <Label Text="{Binding Item.IncomeRSTTotal, StringFormat='پذیرایی: {0:N0} ریال'}"
+                               FontSize="12" TextColor="Orange" />
+                        <Label Text="{Binding Item.IncomeROMTotal, StringFormat='مجموع: {0:N0} ریال'}"
+                               FontSize="14" FontAttributes="Bold" TextColor="White" />
+                    </VerticalStackLayout>
+                </Frame>
+            </DataTemplate>
+            <DataTemplate x:Key="OtherTooltipTemplate">
+                <VerticalStackLayout Padding="8" BackgroundColor="#10B981" WidthRequest="140">
+                    <Label Text="{Binding Item.Year}" FontSize="14" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="{Binding Item.IncomeOTHTotal, StringFormat='مجموع: {0:N0} ریال'}"
+               FontSize="14" FontAttributes="Bold" TextColor="White" />
+                </VerticalStackLayout>
+            </DataTemplate>
+            <DataTemplate x:Key="HallTooltipTemplate">
+                <VerticalStackLayout Padding="8" BackgroundColor="#6366F1" WidthRequest="140">
+                    <Label Text="{Binding Item.Year}" FontSize="14" FontAttributes="Bold" TextColor="White" />
+                    <Label Text="{Binding Item.IncomeSALTotal, StringFormat='مجموع: {0:N0} ریال'}"
+               FontSize="14" FontAttributes="Bold" TextColor="White" />
+                </VerticalStackLayout>
+            </DataTemplate>
+
+            <DataTemplate x:Key="ResidentialTooltipTemplate">
+                <Frame BackgroundColor="#06B6D4" Padding="6" CornerRadius="6" HasShadow="False" BorderColor="#06B6D4"
+                       Opacity="0" Scale="0.8">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup Name="CommonStates">
+                            <VisualState Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="Opacity" Value="1" />
+                                    <Setter Property="Scale" Value="1" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Item.Year}" FontSize="12" TextColor="White" />
+                        <Label Text="{Binding Item.IncomeROMTotal, StringFormat='اقامت: {0:N0} ریال'}"
+                               FontSize="14" FontAttributes="Bold" TextColor="White" />
+                    </VerticalStackLayout>
+                </Frame>
+            </DataTemplate>
+
+            <DataTemplate x:Key="CateringTooltipTemplate">
+                <Frame BackgroundColor="#F59E42" Padding="6" CornerRadius="6" HasShadow="False" BorderColor="#F59E42"
+                       Opacity="0" Scale="0.8">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroup Name="CommonStates">
+                            <VisualState Name="Normal">
+                                <VisualState.Setters>
+                                    <Setter Property="Opacity" Value="1" />
+                                    <Setter Property="Scale" Value="1" />
+                                </VisualState.Setters>
+                            </VisualState>
+                        </VisualStateGroup>
+                    </VisualStateManager.VisualStateGroups>
+                    <VerticalStackLayout>
+                        <Label Text="{Binding Item.Year}" FontSize="12" TextColor="White" />
+                        <Label Text="{Binding Item.IncomeRSTTotal, StringFormat='پذيرايي: {0:N0} ریال'}"
+                               FontSize="14" FontAttributes="Bold" TextColor="White" />
+                    </VerticalStackLayout>
+                </Frame>
+            </DataTemplate>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid>
+
+        <ScrollView>
+            <VerticalStackLayout Padding="20" Spacing="20">
+                <VerticalStackLayout>
+                    <Label Text="Dark theme" FontAttributes="Bold" FontSize="15" TextColor="{DynamicResource TextPrimaryColor}" />
+                    <Switch Toggled="ThemeSwitch_Toggled" Margin="0,0,10,-20"/>
+                </VerticalStackLayout>
+                <!-- Year Selection Section -->
+
+                <Frame BackgroundColor="{DynamicResource CardBackgroundColor}" BorderColor="{DynamicResource DividerColor}" CornerRadius="12" Padding="15" Margin="0,10" IsVisible="{Binding HasData}">
+                    <Frame.Shadow>
+                        <Shadow Brush="#40000000" Offset="0,2" Radius="8" />
+                    </Frame.Shadow>
+                    <VerticalStackLayout Spacing="15">
+                        <Label Text="📊 نمایش نمودار مقایسه ای سالانه(درصد تقریبی) " FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TextPrimaryColor}" HorizontalOptions="Center" />
+                        
+                        <VerticalStackLayout>
+                            <HorizontalStackLayout HorizontalOptions="Center" Spacing="20">
+                                <RadioButton Content="1400" GroupName="Years" Value="1400" CheckedChanged="OnYearSelected" TextColor="{DynamicResource TextPrimaryColor}" BorderColor="{DynamicResource TextPrimaryColor}"/>
+                                <RadioButton Content="1401" GroupName="Years" Value="1401" CheckedChanged="OnYearSelected" TextColor="{DynamicResource TextPrimaryColor}" BorderColor="{DynamicResource TextPrimaryColor}"/>
+                                <RadioButton Content="1402" GroupName="Years" Value="1402" CheckedChanged="OnYearSelected" TextColor="{DynamicResource TextPrimaryColor}" BorderColor="{DynamicResource TextPrimaryColor}"/>
+                                <RadioButton Content="1403" GroupName="Years" Value="1403" CheckedChanged="OnYearSelected" TextColor="{DynamicResource TextPrimaryColor}" BorderColor="{DynamicResource TextPrimaryColor}"/>
+                                <RadioButton Content="1404" GroupName="Years" Value="1404" CheckedChanged="OnYearSelected" TextColor="{DynamicResource TextPrimaryColor}"/>
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                        <Grid ColumnDefinitions="2*,*" ColumnSpacing="20">
+                            
+                            <chart:SfCircularChart x:Name="PieChart" HeightRequest="400" Margin="0,10" />
+                            
+                            <VerticalStackLayout x:Name="LegendContainerPie" Grid.Column="1" Spacing="8" VerticalOptions="Center" />
+                        </Grid>
+                        <Label Text="کلیک برای جزئیات👆" 
+    FontSize="18" 
+    FontAttributes="Bold" 
+     TextColor="{DynamicResource TextPrimaryColor}" 
+     HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                    
+                </Frame>
+
+                <Picker Title="نوع نمودار" 
+                        TitleColor="{DynamicResource TextPrimaryColor}"
+                        BackgroundColor="{DynamicResource CardBackgroundColor}"
+                        FontAttributes="Bold"
+                        TextColor="{DynamicResource TextPrimaryColor}"
+                        ItemsSource="{Binding ChartTypes}"
+                        SelectedItem="{Binding SelectedChartType}"
+                        HorizontalOptions="Start" />
+
+                <Grid RowDefinitions="Auto,Auto,Auto"
+      ColumnDefinitions="*,*"
+      RowSpacing="0"
+      ColumnSpacing="0"
+      HorizontalOptions="Fill"
+      Margin="0"
+      Padding="0"
+      IsVisible="{Binding HasData}">
+
+                    <!-- ردیف اول: اقامت و پذیرایی -->
+                    <Frame Grid.Row="0" Grid.Column="0"
+           HeightRequest="90"
+           Padding="8,4"
+           BackgroundColor="{DynamicResource CardBackgroundColor}"
+           BorderColor="Transparent"
+           HasShadow="False"
+           Margin="0">
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                            <Label Text="درآمد اقامت"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   TextColor="#0097A7"
+                   HorizontalOptions="Center"/>
+                            <Label x:Name="LabelROM"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#0097A7"
+                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <BoxView Grid.Row="0" Grid.Column="1"
+             WidthRequest="1"
+             BackgroundColor="#CCC"
+             HorizontalOptions="Start"
+             VerticalOptions="Fill"/>
+
+                    <Frame Grid.Row="0" Grid.Column="1"
+           HeightRequest="90"
+           Padding="8,4"
+           BackgroundColor="{DynamicResource CardBackgroundColor}"
+           BorderColor="Transparent"
+           HasShadow="False"
+           Margin="0">
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                            <Label Text="درآمد پذیرایی"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   TextColor="#F57C00"
+                   HorizontalOptions="Center"/>
+                            <Label x:Name="LabelRST"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#F57C00"
+                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- خط افقی زیر ردیف اول -->
+                    <BoxView Grid.Row="1" Grid.ColumnSpan="2"
+             HeightRequest="1"
+             BackgroundColor="#DDD"
+             HorizontalOptions="Fill"
+             VerticalOptions="Start"/>
+
+                    <!-- ردیف دوم: سایر و سالن -->
+                    <Frame Grid.Row="1" Grid.Column="0"
+           HeightRequest="90"
+           Padding="8,4"
+           BackgroundColor="{DynamicResource CardBackgroundColor}"
+           BorderColor="Transparent"
+           HasShadow="False"
+           Margin="0">
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                            <Label Text="درآمد سایر"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   TextColor="#10B981"
+                   HorizontalOptions="Center"/>
+                            <Label x:Name="LabelOTH"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#10B981"
+                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <BoxView Grid.Row="1" Grid.Column="1"
+             WidthRequest="1"
+             BackgroundColor="#CCC"
+             HorizontalOptions="Start"
+             VerticalOptions="Fill"/>
+
+                    <Frame Grid.Row="1" Grid.Column="1"
+           HeightRequest="90"
+           Padding="8,4"
+           BackgroundColor="{DynamicResource CardBackgroundColor}"
+           BorderColor="Transparent"
+           HasShadow="False"
+           Margin="0">
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                            <Label Text="درآمد سالن"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   TextColor="#6366F1"
+                   HorizontalOptions="Center"/>
+                            <Label x:Name="LabelSAL"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#6366F1"
+                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+
+                    <!-- خط افقی زیر ردیف دوم -->
+                    <BoxView Grid.Row="2" Grid.ColumnSpan="2"
+             HeightRequest="1"
+             BackgroundColor="#DDD"
+             HorizontalOptions="Fill"
+             VerticalOptions="Start"/>
+
+                    <!-- ردیف سوم: جمع کل -->
+                    <Frame Grid.Row="2" Grid.ColumnSpan="2"
+           HeightRequest="90"
+           Padding="8,4"
+           BackgroundColor="{DynamicResource CardBackgroundColor}"
+           BorderColor="Transparent"
+           HasShadow="False"
+           Margin="0">
+                        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                            <Label Text="جمع کل"
+                   FontSize="13"
+                   FontAttributes="Bold"
+                   TextColor="#388E3C"
+                   HorizontalOptions="Center"/>
+                            <Label x:Name="LabelTotal"
+                   FontSize="15"
+                   FontAttributes="Bold"
+                   TextColor="#388E3C"
+                   HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Frame>
+                </Grid>
+                <Frame BackgroundColor="{DynamicResource CardBackgroundColor}"
+                       BorderColor="{DynamicResource DividerColor}"
+                       CornerRadius="12"
+                       Padding="15"
+                       Margin="0,10"
+                       HasShadow="True"
+                       IsVisible="{Binding HasData}">
+                    <Frame.Shadow>
+                        <Shadow Brush="#40000099" Offset="0,2" Radius="8" />
+                    </Frame.Shadow>
+                    <VerticalStackLayout>
+                        <Label Text="📈 نمودار مقایسه‌ای سالانه"
+                               FontSize="18"
+                               FontAttributes="Bold"
+                               TextColor="{DynamicResource TextPrimaryColor}"
+                               HorizontalOptions="Center" />
+                        <Label Text="کلیک برای جزئیات👆" 
+    FontSize="18" 
+    FontAttributes="Bold" 
+     TextColor="{DynamicResource TextPrimaryColor}" 
+     HorizontalOptions="Center" />
+                        <chart:SfCartesianChart x:Name="CartesianChart"
+                                                HeightRequest="400"
+                                                Margin="0,15,0,0">
+                            <chart:SfCartesianChart.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="{DynamicResource ChartGradientStart}" Offset="0.0" />
+                                    <GradientStop Color="{DynamicResource ChartGradientEnd}" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </chart:SfCartesianChart.Background>
+
+                            <chart:SfCartesianChart.IsVisible>
+                                <MultiBinding Converter="{StaticResource AndBoolMultiConverter}">
+                                    <Binding Path="HasData" />
+                                    <Binding Path="IsCartesianChartVisible" />
+                                </MultiBinding>
+                            </chart:SfCartesianChart.IsVisible>
+                            <chart:SfCartesianChart.XAxes>
+                                <chart:CategoryAxis ShowMajorGridLines="False">
+                                    <chart:CategoryAxis.Title>
+                                        <chart:ChartAxisTitle Text="سال‌ها" FontAttributes="Bold" FontSize="20" />
+                                    </chart:CategoryAxis.Title>
+                                    <chart:CategoryAxis.PlotOffsetStart>
+                                        <OnPlatform x:TypeArguments="x:Double">
+                                            <On Platform="Android" Value="20" />
+                                            <On Platform="iOS" Value="20" />
+                                            <On Platform="WinUI" Value="20" />
+                                            <On Platform="macOS" Value="20" />
+                                        </OnPlatform>
+                                    </chart:CategoryAxis.PlotOffsetStart>
+                                    <chart:CategoryAxis.PlotOffsetEnd>
+                                        <OnPlatform x:TypeArguments="x:Double">
+                                            <On Platform="Android" Value="20" />
+                                            <On Platform="iOS" Value="20" />
+                                            <On Platform="WinUI" Value="20" />
+                                            <On Platform="macOS" Value="20" />
+                                        </OnPlatform>
+                                    </chart:CategoryAxis.PlotOffsetEnd>
+                                </chart:CategoryAxis>
+                            </chart:SfCartesianChart.XAxes>
+                            <chart:SfCartesianChart.YAxes>
+                                <chart:NumericalAxis LabelCreated="OnLabelCreated" IsVisible="False" ShowMajorGridLines="False">
+                                    <chart:NumericalAxis.Title>
+                                        <chart:ChartAxisTitle Text="درآمد (ریال)" />
+                                    </chart:NumericalAxis.Title>
+                                </chart:NumericalAxis>
+                            </chart:SfCartesianChart.YAxes>
+                        </chart:SfCartesianChart>
+                        <HorizontalStackLayout x:Name="LegendContainerCartesian"
+                                               Spacing="16"
+                                               Margin="0,10,0,0"
+                                               HorizontalOptions="Center" />
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame BackgroundColor="{DynamicResource CardBackgroundColor}" BorderColor="{DynamicResource DividerColor}" CornerRadius="12" Padding="15" Margin="0,10" IsVisible="{Binding HasData}">
+                    <Frame.Shadow>
+                        <Shadow Brush="#40000000" Offset="0,2" Radius="8" />
+                    </Frame.Shadow>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="📋 جدول تفصیلی درآمد سالانه" FontSize="18" FontAttributes="Bold" TextColor="{DynamicResource TextPrimaryColor}" HorizontalOptions="Center" />
+                        <Grid ColumnDefinitions="*,*,*,*" Padding="10" BackgroundColor="{DynamicResource CardBackgroundColor}" Margin="0,5">
+                            <Label Text="سال" Grid.Column="0" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{DynamicResource TextPrimaryColor}"/>
+                            <Label Text="اقامت (ریال)" Grid.Column="1" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{DynamicResource TextPrimaryColor}" />
+                            <Label Text="پذیرایی (ریال)" Grid.Column="2" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{DynamicResource TextPrimaryColor}" />
+                            <Label Text="مجموع (ریال)" Grid.Column="3" FontAttributes="Bold" HorizontalOptions="Center" TextColor="{DynamicResource TextPrimaryColor}"/>
+                        </Grid>
+                        <ScrollView HeightRequest="200">
+                            <VerticalStackLayout>
+                                <CollectionView ItemsSource="{Binding YearlyIncomes}">
+                                    <CollectionView.ItemTemplate>
+                                        <DataTemplate>
+                                            <VerticalStackLayout BackgroundColor="{DynamicResource CardBackgroundColor}">
+                                                <Grid ColumnDefinitions="*,*,*,*" Padding="10" Margin="0,2">
+                                                    <Label Text="{Binding Year}" Grid.Column="0" HorizontalOptions="Center" FontAttributes="Bold" TextColor="{DynamicResource TextPrimaryColor}"/>
+                                                    <Label Text="{Binding IncomeROMTotal, StringFormat='{0:N0}'}" Grid.Column="1" HorizontalOptions="Center" FontAttributes="Bold" TextColor="Blue" />
+                                                    <Label Text="{Binding IncomeRSTTotal, StringFormat='{0:N0}'}" Grid.Column="2" HorizontalOptions="Center" FontAttributes="Bold" TextColor="Orange" />
+                                                    <Label Text="{Binding TotalIncome, StringFormat='{0:N0}'}" Grid.Column="3" HorizontalOptions="Center" FontAttributes="Bold" TextColor="Green" />
+                                                </Grid>
+                                                <BoxView HeightRequest="1" Color="#EEE" HorizontalOptions="Fill" Margin="0,0,0,0" />
+                                            </VerticalStackLayout>
+                                        </DataTemplate>
+                                    </CollectionView.ItemTemplate>
+                                </CollectionView>
+                            </VerticalStackLayout>
+                        </ScrollView>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Label Text="📭 هیچ داده‌ای برای نمایش موجود نیست"
+
+                      FontSize="16"
+                       TextColor="Gray"
+                       IsVisible="{Binding HasData, Converter={StaticResource InverseBoolConverter}}"
+                       HorizontalOptions="Center" />
+
+                <Label Text="{Binding Data}"
+                       TextColor="Teal"
+                       FontSize="14"
+                       LineBreakMode="WordWrap" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <Grid x:Name="LoadingOverlay"
+              IsVisible="{Binding IsBusy}"
+              BackgroundColor="#80000000"
+              InputTransparent="False"
+              ZIndex="999"
+              VerticalOptions="FillAndExpand"
+              HorizontalOptions="FillAndExpand">
+            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="15">
+                <ActivityIndicator IsRunning="True" Color="White" WidthRequest="50" HeightRequest="50"/>
+                <Label Text="در حال بارگذاری..." TextColor="White" FontSize="18" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+
+    </Grid>
+</ContentPage>

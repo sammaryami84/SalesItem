@@ -1,0 +1,133 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SalesItem"
+             x:Class="SalesItem.MainPage"
+             NavigationPage.HasNavigationBar="False"
+             Shell.TabBarIsVisible="False"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="Black">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <local:InverseBoolConverter x:Key="InverseBoolConverter" />
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <VerticalStackLayout>
+
+        <!-- 🔝 نوار بالا سفارشی -->
+        <Grid Padding="10"
+              BackgroundColor="Black"
+              ColumnDefinitions="Auto,*,Auto"
+              VerticalOptions="Start"
+              HeightRequest="60">
+
+            <!-- ⚙️ دکمه تنظیمات سمت چپ -->
+            <Frame WidthRequest="50"
+                   HeightRequest="50"
+                   CornerRadius="25"
+                   Padding="0"
+                   BackgroundColor="Transparent"
+                   BorderColor="White"
+                   HasShadow="False"
+                   HorizontalOptions="Start"
+                   VerticalOptions="Center"
+                   Grid.Column="0">
+                <ImageButton x:Name="ToggleButton"
+                             Source="setting.png"
+                             WidthRequest="50"
+                             HeightRequest="50"
+                             BackgroundColor="Transparent"
+                             Clicked="OnToggleModeTapped" />
+            </Frame>
+
+            <!-- 📝 عنوان وسط -->
+            <Label Text="پرک نرم‌افزار"
+                   FontSize="20"
+                   FontAttributes="Bold"
+                   FontFamily="OrdibeheshtFont"
+                   TextColor="White"
+                   VerticalOptions="Center"
+                   HorizontalOptions="End"
+                   Margin="0,0,10,0"
+                   Grid.Column="1" />
+
+            <!-- 🖼️ عکس دایره‌ای سمت راست -->
+            <Frame WidthRequest="40"
+                   HeightRequest="40"
+                   CornerRadius="20"
+                   BackgroundColor="Transparent"
+                   BorderColor="White"
+                   HasShadow="False"
+                   VerticalOptions="Center"
+                   HorizontalOptions="End"
+                   Padding="0"
+                   Grid.Column="2">
+                <Image Source="paraklogo.PNG"
+                       Aspect="AspectFill"
+                       WidthRequest="40"
+                       HeightRequest="40" />
+            </Frame>
+        </Grid>
+
+        <!-- 🧩 لایه آزاد -->
+        <AbsoluteLayout HeightRequest="600">
+
+            <!-- 🖼️ بک‌گراند -->
+            <Image x:Name="BackgroundImage"
+                   Source="maaaa.jpeg"
+                   Aspect="AspectFill"
+                   Opacity="0.3"
+                   AbsoluteLayout.LayoutBounds="0,0,1,1"
+                   AbsoluteLayout.LayoutFlags="All" />
+
+            <!-- 🔐 محتوای قابل تغییر -->
+            <Grid Padding="30"
+                  RowDefinitions="Auto,*,Auto"
+                  AbsoluteLayout.LayoutBounds="0,0,1,1"
+                  AbsoluteLayout.LayoutFlags="All">
+
+                <VerticalStackLayout x:Name="DynamicContent"
+                                     Grid.Row="1"
+                                     Spacing="20"
+                                     VerticalOptions="Center">
+
+                    <!-- فرم ورود اولیه -->
+                    <Frame BackgroundColor="#1E1E1E" CornerRadius="30" HeightRequest="60">
+                        <Entry x:Name="EmailEntry"
+                               Placeholder="username"
+                               Keyboard="Email"
+                               HorizontalTextAlignment="End"
+                               TextColor="WhiteSmoke"
+                               PlaceholderColor="#888"
+                               BackgroundColor="#1E1E1E"
+                               HeightRequest="50"/>
+                    </Frame>
+
+                    <Frame BackgroundColor="#1E1E1E" CornerRadius="30" HeightRequest="60">
+                        <Entry x:Name="passwordEntry"
+                               Placeholder="password"
+                               HorizontalTextAlignment="End"
+                               IsPassword="True"
+                               TextColor="WhiteSmoke"
+                               FlowDirection="RightToLeft"
+                               PlaceholderColor="#888"
+                               BackgroundColor="#1E1E1E"
+                               HeightRequest="50"/>
+                    </Frame>
+
+                    <Button Text="login"
+                            BackgroundColor="MediumPurple"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            CornerRadius="8"
+                            HeightRequest="50" />
+                </VerticalStackLayout>
+
+            </Grid>
+
+        </AbsoluteLayout>
+
+    </VerticalStackLayout>
+</ContentPage>

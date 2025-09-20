@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:SalesItem"
+             Shell.NavBarIsVisible="False"
+             x:Class="SalesItem.App">
+
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <!-- 🎨 رنگ‌های تم روشن (پیش‌فرض) -->
+            <Color x:Key="PageBackgroundColor">#FFFFFF</Color>
+            <Color x:Key="TextPrimaryColor">#000000</Color>
+            <Color x:Key="CardBackgroundColor">#F0F0F0</Color>
+            <Color x:Key="DividerColor">#CCCCCC</Color>
+            <Color x:Key="GaugePrimaryColor">#8F87F1</Color>
+            <Color x:Key="GaugeAxisColor">#F0F0F0</Color>
+
+            <!-- 🔄 تبدیل‌گرها -->
+            <local:ZeroToFalseConverter x:Key="ZeroToFalseConverter" />
+            <local:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <local:InverseBoolConverter x:Key="AndBoolMultiConverter" />
+            <local:YearTabColorConverter x:Key="YearTabColorConverter" />
+            <local:YearTabBorderConverter x:Key="YearTabBorderConverter" />
+            <local:PercentToProgressConverter x:Key="PercentToProgressConverter" />
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
